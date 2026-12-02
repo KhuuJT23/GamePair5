@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Molotov : MonoBehaviour
@@ -12,16 +13,20 @@ public class Molotov : MonoBehaviour
     public bool playerBad;
     public bool playerGood;
     public bool playerAmazing;
-    public bool mouseInput;
    
-    public float speed;
+   
+    public float speed = 1;
     public Transform[] waypoint;
     public int current = 0;
+    public MolotovButton button;
+
+    public bool MolotovgameFinish;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
         
     }
 
@@ -29,19 +34,22 @@ public class Molotov : MonoBehaviour
     void Update()
     {
         Transform point = waypoint[current];
-        if(mouseInput && playerBad)
+        if(button.mouseInput && playerBad)
         {
-            count += 5;
-        }else if(mouseInput && playerGood)
+            count += 0;
+            
+        }else if(button.mouseInput && playerGood)
         {
             count += 10;
+            
         }
-        else if(mouseInput && playerGood)
+        else if(button.mouseInput && playerAmazing)
         {
             count += 20;
+            
         }
         
-       while(count < 50)
+       if(count < 50)
        {
         phase1.SetActive(true);
         transform.position = Vector2.MoveTowards(transform.position, point.position, speed * Time.deltaTime);
@@ -50,8 +58,9 @@ public class Molotov : MonoBehaviour
             current = (current + 1) % waypoint.Length;
         }
        }
-       while(50 < count || count < max)
+       if(50 <= count && count < max)
        {
+        phase1.SetActive(false);
         phase2.SetActive(true);
         transform.position = Vector2.MoveTowards(transform.position, point.position, (speed *2) * Time.deltaTime);
           if(Vector2.Distance(transform.position, point.position) < 0.1f)
@@ -60,30 +69,43 @@ public class Molotov : MonoBehaviour
         }
 
        }
-        while(count == max)
+       if(count >= max)
         {
+            phase2.SetActive(false);
             phase3.SetActive(true);
         }
+       
     }
     private void OnTriggerEnter2D(Collider2D collsion)
     {
         if(collsion.CompareTag("BadMolotov"))
         {
             playerBad = true;
-        }else if(collsion.CompareTag("GoodMolotov"))
+            playerGood = false;
+            playerAmazing = false;
+        }
+        else if(collsion.CompareTag("GoodMolotov"))
         {
             playerGood = true;
-        }else if(collsion.CompareTag("AmazingMolotov"))
-        {
-            playerAmazing = true;
+            playerBad = false;
+            playerAmazing = false;
 
         }
+        else if(collsion.CompareTag("AmazingMolotov"))
+        {
+            playerAmazing = true;
+            playerBad = false;
+            playerGood = false;
 
+        }
+        
+       
     }
-    private void OnMouseDown()
+    IEnumerator DoSomethingAfterDelay (float delaySec)
     {
-        mouseInput = true;
+        yield return new WaitForSeconds(delaySec);
     }
+   
    /* private void OnTriggerExit2D(Collider2D collison)
     {
         if(collision.CompareTag("BadMolotov"))
