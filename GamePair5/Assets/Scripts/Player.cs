@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+
+    public ParticleSystem DeathFx;
     public float playerSpeed = 5f;
     Vector2 movement;
 
