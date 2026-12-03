@@ -6,6 +6,8 @@ public class MolotovButton : MonoBehaviour
 {
     public bool mouseInput;
     public GameObject button;
+    public GameObject gas;
+    public GameObject gasPour;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -18,6 +20,8 @@ public class MolotovButton : MonoBehaviour
         if (mouseInput)
         {
             button.SetActive(false);
+            gas.SetActive(false);
+            gasPour.SetActive(true);
             Invoke("DoSomething", 2.0f);
             mouseInput = false;
         }
@@ -33,8 +37,10 @@ public class MolotovButton : MonoBehaviour
     }
     void DoSomething()
     {
-         button.SetActive(true);
-         
+        button.SetActive(true);
+        gas.SetActive(true);
+        gasPour.SetActive(false);
+
     }
    
 }
