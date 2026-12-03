@@ -9,7 +9,9 @@ public class Molotov : MonoBehaviour
     public GameObject phase1;
     public GameObject phase2;
     public GameObject phase3;
-    
+    public GameObject phase4;
+    public GameObject phase5;
+
     public bool playerBad;
     public bool playerGood;
     public bool playerAmazing;
@@ -49,31 +51,52 @@ public class Molotov : MonoBehaviour
             
         }
         
-       if(count < 50)
+       if(count < 30)
        {
-        phase1.SetActive(true);
-        transform.position = Vector2.MoveTowards(transform.position, point.position, speed * Time.deltaTime);
-        if(Vector2.Distance(transform.position, point.position) < 0.1f)
-        {
-            current = (current + 1) % waypoint.Length;
-        }
+            phase1.SetActive(true);
+            transform.position = Vector2.MoveTowards(transform.position, point.position, (2 + speed)* Time.deltaTime);
+            if(Vector2.Distance(transform.position, point.position) < 0.1f)
+            {
+                current = (current + 1) % waypoint.Length;
+            }
        }
-       if(50 <= count && count < max)
-       {
-        phase1.SetActive(false);
-        phase2.SetActive(true);
-        transform.position = Vector2.MoveTowards(transform.position, point.position, (speed *2) * Time.deltaTime);
-          if(Vector2.Distance(transform.position, point.position) < 0.1f)
+        if (count < 50 && count >= 30 )
         {
-            current = (current + 1) % waypoint.Length;
+            phase1.SetActive(false);
+            phase2.SetActive(true);
+            transform.position = Vector2.MoveTowards(transform.position, point.position, (5 + speed) * Time.deltaTime);
+            if (Vector2.Distance(transform.position, point.position) < 0.1f)
+            {
+                current = (current + 1) % waypoint.Length;
+            }
+        }
+        if (count < 70 && count >= 50)
+        {
+            phase3.SetActive(true);
+            phase2.SetActive(false);
+            transform.position = Vector2.MoveTowards(transform.position, point.position, (7 + speed)* Time.deltaTime);
+            if (Vector2.Distance(transform.position, point.position) < 0.1f)
+            {
+                current = (current + 1) % waypoint.Length;
+            }
+        }
+        if (70 <= count && count < max)
+        {
+            phase3.SetActive(false);
+            phase4.SetActive(true);
+            transform.position = Vector2.MoveTowards(transform.position, point.position, (speed + 10) * Time.deltaTime);
+            if(Vector2.Distance(transform.position, point.position) < 0.1f)
+            {
+                current = (current + 1) % waypoint.Length;
+            }
+
         }
 
-       }
        if(count >= max)
-        {
-            phase2.SetActive(false);
-            phase3.SetActive(true);
-        }
+       {
+            phase4.SetActive(false);
+            phase5.SetActive(true);
+       }
        
     }
     private void OnTriggerEnter2D(Collider2D collsion)
