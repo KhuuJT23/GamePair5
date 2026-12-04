@@ -14,9 +14,13 @@ public class Player : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void Update() 
     {
         movement = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
         transform.Translate(movement * playerSpeed * Time.deltaTime);
+    }
+    public void SetSpeed(float speed)
+    {
+        playerSpeed = speed;
     }
 }

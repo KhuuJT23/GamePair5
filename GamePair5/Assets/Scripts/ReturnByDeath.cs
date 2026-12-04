@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -6,6 +7,7 @@ public class ReturnByDeath : MonoBehaviour
 
 {
     public ParticleSystem DeathFX;
+    public Player Pee;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -18,17 +20,20 @@ public class ReturnByDeath : MonoBehaviour
     {
 
     }
-
-    private void OnTriggerEnter2D(Collider2D collsion)
+    IEnumerator Poop(Collider2D collision)
+    {
+        DeathFX.Play();
+        Pee.SetSpeed(0f);
+        yield return new WaitForSeconds(.5f);
+        Destroy(collision.gameObject);
+        SceneManager.LoadScene("MazeMinigame");
+    }
+    private void OnTriggerEnter2D(Collider2D other)
     {
 
-        if (collsion.gameObject.CompareTag("Player"))
+        if (other.gameObject.CompareTag("Player"))
         {
-
-
-            Destroy(collsion.gameObject);
-            SceneManager.LoadScene("MazeMinigame");
-            DeathFX.Play();
+            StartCoroutine(Poop(other));
         }
     }
     }
