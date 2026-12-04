@@ -170,6 +170,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   DeathFX: {fileID: 395125846}
+  Pee: {fileID: 0}
 --- !u!58 &13820934
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -13723,35 +13724,17 @@ ParticleSystem:
   emitterVelocityMode: 1
   looping: 1
   prewarm: 0
-  playOnAwake: 1
+  playOnAwake: 0
   useUnscaledTime: 0
   autoRandomSeed: 1
   startDelay:
     serializedVersion: 3
     minMaxState: 0
-    scalar: 1
+    scalar: 0
     minScalar: 0
     maxCurve:
       serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
+      m_Curve: []
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -13771,7 +13754,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 0.0001
+      scalar: 8
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -15918,11 +15901,11 @@ Transform:
   m_GameObject: {fileID: 1066867025}
   serializedVersion: 2
   m_LocalRotation: {x: -0.40674618, y: -0.57840955, z: 0.57840955, w: 0.40674618}
-  m_LocalPosition: {x: 392.9, y: 66.4, z: 0}
-  m_LocalScale: {x: 1.063671, y: 1, z: 0.9406001}
+  m_LocalPosition: {x: -0.16, y: 0.26, z: 0}
+  m_LocalScale: {x: 0.5123021, y: 0.78382194, z: 0.4779403}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2114511523}
   m_LocalEulerAnglesHint: {x: 19.769, y: -90, z: 90}
 --- !u!1 &1089560948
 GameObject:
@@ -16967,6 +16950,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   DeathFX: {fileID: 395125846}
+  Pee: {fileID: 0}
 --- !u!58 &1231863018
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -17705,6 +17689,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   DeathFX: {fileID: 395125846}
+  Pee: {fileID: 0}
 --- !u!58 &1307616097
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -20016,6 +20001,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   DeathFX: {fileID: 395125846}
+  Pee: {fileID: 0}
 --- !u!58 &1478496455
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -21345,6 +21331,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   DeathFX: {fileID: 395125846}
+  Pee: {fileID: 0}
 --- !u!58 &1571573508
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -25286,6 +25273,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   DeathFX: {fileID: 395125846}
+  Pee: {fileID: 1486494518}
 --- !u!58 &1907494431
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -28285,7 +28273,8 @@ Transform:
   m_LocalPosition: {x: 383.50583, y: 92.86869, z: 0}
   m_LocalScale: {x: 1.9519739, y: 2.0923119, z: 1.2758}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1066867028}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &2114511524
@@ -28336,7 +28325,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7b74f0749f17e14b8c35ef25b8e14d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  DeathFX: {fileID: 395125846}
+  DeathFX: {fileID: 1066867027}
+  Pee: {fileID: 1486494518}
 --- !u!114 &2114511526
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28714,6 +28704,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   DeathFX: {fileID: 395125846}
+  Pee: {fileID: 1486494518}
 --- !u!58 &2120958515
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -29164,7 +29155,6 @@ SceneRoots:
   - {fileID: 1571573511}
   - {fileID: 1231863021}
   - {fileID: 1478496458}
-  - {fileID: 1066867028}
   - {fileID: 1430598382}
   - {fileID: 549876414}
   - {fileID: 1674780882}
