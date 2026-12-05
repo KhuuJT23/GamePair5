@@ -24,7 +24,7 @@ public class ReturnByDeath : MonoBehaviour
     {
         DeathFX.Play();
         Pee.SetSpeed(0f);
-        yield return new WaitForSeconds(.5f);
+        yield return new WaitForSeconds(1.5f);
         Destroy(collision.gameObject);
         SceneManager.LoadScene("MazeMinigame");
     }
