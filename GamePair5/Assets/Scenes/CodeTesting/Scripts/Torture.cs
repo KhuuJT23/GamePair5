@@ -5,7 +5,7 @@ public class Torture : MonoBehaviour
     public Rigidbody2D cutBody;
     public int point;
     public GameObject weapon;
-    public Rigidbody2D weapon2D;
+    public Rigidbody2D weaponRB;
     
     public Transform[] waypoints;
     public int speed;
@@ -25,6 +25,7 @@ public class Torture : MonoBehaviour
         {
             //cutBody.gravityScale = 1;
             weapon.SetActive(true);
+            Invoke("weaponInAction", 1.5f);
 
 
         }
@@ -37,13 +38,13 @@ public class Torture : MonoBehaviour
     }
     void weaponInAction()
     {
-        weapon2D.gravityScale = 1;
+        weaponRB.gravityScale = 1;
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("cut"))
         {
-            cutBody.gravityScale = 1;
+            cutBody.gravityScale = 1; 
         }
     }
 
