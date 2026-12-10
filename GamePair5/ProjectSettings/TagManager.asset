@@ -7,6 +7,8 @@ TagManager:
   - BadMolotov
   - GoodMolotov
   - AmazingMolotov
+  - cut
+  - finish
   layers:
   - Default
   - TransparentFX
